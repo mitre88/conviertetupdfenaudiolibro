@@ -9,3 +9,4 @@ audio_output/
 temp_chunks/
 *.mp3
 *.txt
+!requirements.txt

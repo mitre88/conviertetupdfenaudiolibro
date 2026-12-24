@@ -32,7 +32,7 @@ VOICES = {
 
 @app.get("/", response_class=HTMLResponse)
 async def index(request: Request):
-    return templates.TemplateResponse("index.html", {"request": request, "voices": VOICES})
+    return templates.TemplateResponse(request, "index.html", {"voices": VOICES})
 
 @app.post("/upload")
 async def upload_pdf(file: UploadFile = File(...)):
@@ -123,10 +123,3 @@ async def download_audio(job_id: str):
         filename=f"audiolibro_{job_id}.mp3",
         media_type="audio/mpeg"
     )
-
-# Handler for Vercel
-try:
-    from mangum import Mangum
-    handler = Mangum(app, lifespan="off")
-except ImportError:
-    handler = app
