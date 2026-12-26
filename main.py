@@ -16,10 +16,15 @@ def local_ocr(content, limit):
     for number in range(1, pdfinfo_from_bytes(content)["Pages"] + 1):
         images = convert_from_bytes(content, first_page=number, last_page=number, size=2000)
         with images[0] as image:
-            text += pytesseract.image_to_string(image, lang="spa", timeout=30).strip() + "\n"
+            part = pytesseract.image_to_string(image, lang="spa", timeout=30).strip()
+        if not part:
+            continue
+        if text:
+            text += "\n"
+        text += part
         if len(text) > limit:
             break
-    return text.strip()
+    return text
 
 
 app.state.ocr = local_ocr
